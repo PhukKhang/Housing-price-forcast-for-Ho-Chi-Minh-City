@@ -1,0 +1,34 @@
+ Baitap3_Tuan8/
+│
+├── README.md
+├── docs/
+│   └── cafeland-eda.txt
+│
+├── data/
+│   ├── raw/
+│   │   └── cafeland_raw.csv
+│   └── processed/
+│       ├── cafeland_cleaned.csv
+│       ├── cafeland_cleaned_filtered.csv
+│       └── cafeland_features.csv
+│
+├── notebooks/
+│   ├── Cleaning_CafeLand.ipynb
+│   └── EDA_CafeLand.ipynb
+│
+├── src/
+│   ├── __init__.py
+│   ├── config.py
+│   ├── data_loader.py
+│   ├── cleaning.py
+│   ├── features.py
+│   └── visualization.py
+│
+└── reports/
+    ├── cleaning_notes.md
+    ├── cleaning_report.csv
+    ├── EDA_report.pdf
+    ├── peer_review_log.md
+    ├── rubric_assessment.md
+    └── treemap_cafeland.png
+

@@ -1,0 +1,1 @@
+"""CafeLand scraper package."""

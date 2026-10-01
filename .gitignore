@@ -1,0 +1,15 @@
+.venv/
+__pycache__/
+*.pyc
+src/scraper/.venv/
+src/scraper/__pycache__/
+src/scraper/debug_page.html
+src/scraper/seeds.txt
+src/scraper/robots_snapshot.txt
+src/scraper/cafeland_raw.csv
+src/scraper/cafeland_clean.csv
+data/interim/debug_page.html
+data/interim/seeds.txt
+data/interim/robots_snapshot.txt
+data/raw/cafeland_raw.csv
+data/processed/cafeland_clean.csv
