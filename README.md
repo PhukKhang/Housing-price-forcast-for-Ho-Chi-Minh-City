@@ -45,9 +45,9 @@ Final_project/
 │   ├── BangNhiemVu.docx                     # Bảng phân công chi tiết theo nhiệm vụ
 │   └── cafeland-eda.txt                     # Cấu trúc ghi chú quy trình phân tích
 ├── notebooks/
-│   ├── step02_Standardized.ipynb                   # Bài tập 2: Chuẩn hóa dữ liệu & Benchmark I/O
-│   ├── step03_Cleaning_CafeLand.ipynb              # Bài tập 3: Làm sạch dữ liệu & Kiểm định chất lượng
-│   └── step04_EDA_CafeLand.ipynb                   # Bài tập 3: Phân tích khám phá EDA & 11 Insights
+│   ├── step02_Standardized.ipynb            # Bài tập 2: Chuẩn hóa dữ liệu & Benchmark I/O
+│   ├── step03_Cleaning_CafeLand.ipynb       # Bài tập 3: Làm sạch dữ liệu & Kiểm định chất lượng
+│   └── step04_EDA_CafeLand.ipynb            # Bài tập 3: Phân tích khám phá EDA & 11 Insights
 ├── reports/
 │   ├── EDA_report.pdf                       # Báo cáo tổng quan EDA xuất bản
 │   ├── cleaning_notes.md                    # Tài liệu giải thích quyết định làm sạch theo từng biến
@@ -100,15 +100,15 @@ playwright install chromium
    ```
 
 2. **Chuẩn hóa & Benchmark lưu trữ (Bài tập 2 - LO2, LO3):**
-   * Mở và thực thi [**`notebooks/step02_Standardized.ipynb`**](notebooks/standardized.ipynb).
+   * Mở và thực thi [**`notebooks/step02_Standardized.ipynb`**](notebooks/step02_Standardized.ipynb).
    * Đầu ra: Lưu [**`data/processed/cafeland_standardized.csv`**](data/processed/cafeland_standardized.csv) và [**`data/processed/cafeland_standardized.parquet`**](data/processed/cafeland_standardized.parquet).
 
 3. **Làm sạch & Kiểm định giả định (Bài tập 3 - LO4):**
-   * Mở và thực thi [**`notebooks/Cleaning_CafeLand.ipynb`**](notebooks/Cleaning_CafeLand.ipynb).
+   * Mở và thực thi [**`notebooks/step03_Cleaning_CafeLand.ipynb`**](notebooks/step03_Cleaning_CafeLand.ipynb).
    * Đầu ra: Lưu bản filtered sạch [**`data/processed/cafeland_cleaned_filtered.csv`**](data/processed/cafeland_cleaned_filtered.csv) và báo cáo loại bỏ [**`reports/cleaning_report.csv`**](reports/cleaning_report.csv).
 
 4. **Phân tích Khám phá & Trực quan hóa (Bài tập 3 - LO5):**
-   * Mở và thực thi [**`notebooks/EDA_CafeLand.ipynb`**](notebooks/EDA_CafeLand.ipynb).
+   * Mở và thực thi [**`notebooks/step04_EDA_CafeLand.ipynb`**](notebooks/step04_EDA_CafeLand.ipynb).
    * Trình bày 11 biểu đồ chuyên nghiệp, xuất biểu đồ tương tác Plotly Treemap và lưu tập đặc trưng [**`data/processed/cafeland_features.csv`**](data/processed/cafeland_features.csv).
 
 ---

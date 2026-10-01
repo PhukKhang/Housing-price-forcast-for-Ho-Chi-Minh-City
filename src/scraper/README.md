@@ -72,4 +72,4 @@ python src/scraper/run_all.py --step 0
 
 1. **Tuân thủ Rate Limiting:** Khoảng nghỉ ngẫu nhiên `DELAY_RANGE = (2.0, 4.0)` giây giữa các lần tải trang nhằm bảo vệ máy chủ của đối tác, tránh bị chặn IP và tuân thủ chuẩn mực cào web có trách nhiệm.
 2. **Cơ chế Checkpoint:** Script tự động ghi tiếp dữ liệu dựa trên danh sách `seen_ids`, cho phép ngắt quãng và chạy tiếp mà không bị trùng lặp hay mất dữ liệu đã cào.
-3. **Bảo mật thông tin cá nhân:** Cột `poster_name` (tên người đăng) chỉ được lưu tạm thời ở bản raw và được tự động loại bỏ trong pipeline chuẩn hóa (`standardized.ipynb`) trước khi chia sẻ hoặc huấn luyện mô hình.
+3. **Bảo mật thông tin cá nhân:** Cột `poster_name` (tên người đăng) chỉ được lưu tạm thời ở bản raw và được tự động loại bỏ trong pipeline chuẩn hóa (`step02_Standardized.ipynb`) trước khi chia sẻ hoặc huấn luyện mô hình.

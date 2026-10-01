@@ -13,8 +13,9 @@
 │       └── cafeland_features.csv
 │
 ├── notebooks/
-│   ├── Cleaning_CafeLand.ipynb
-│   └── EDA_CafeLand.ipynb
+│   ├── step02_Standardized.ipynb
+│   ├── step03_Cleaning_CafeLand.ipynb
+│   └── step04_EDA_CafeLand.ipynb
 │
 ├── src/
 │   ├── __init__.py

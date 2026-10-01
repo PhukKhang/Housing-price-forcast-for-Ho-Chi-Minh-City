@@ -9,11 +9,11 @@
 - Nhánh phân tích giá nghiêm ngặt giữ missing để audit rồi loại các tin không thể tính giá/m2.
 - Ngoại lai được phát hiện bằng IQR 1.5; nhánh EDA dùng winsorize để không mất mẫu, nhánh nghiêm ngặt gắn cờ và loại outlier giá/m2.
 - Missingness được kiểm tra theo nhóm và diễn giải theo MCAR/MAR/MNAR. Với dữ liệu hiện có chưa đủ bằng chứng để kết luận cơ chế chắc chắn; `Thương lượng` có khả năng MNAR vì việc không công khai giá có thể liên quan đến chiến lược người đăng.
-- Quyết định theo biến được ghi trong `reports/cleaning_notes.md` và trong notebook.
+- Quyết định theo biến được ghi trong `reports/cleaning_notes.md` và trong các notebook (`step02_Standardized.ipynb`, `step03_Cleaning_CafeLand.ipynb`).
 
 ## 2. Số lượng và chất lượng biểu đồ - mục tiêu Xuất sắc
 
-- Notebook có tối thiểu 9 biểu đồ tĩnh/tương tác, mỗi biểu đồ có tiêu đề, nhãn trục và đơn vị.
+- Notebook `step04_EDA_CafeLand.ipynb` có tối thiểu 9 biểu đồ tĩnh/tương tác, mỗi biểu đồ có tiêu đề, nhãn trục và đơn vị.
 - Có Plotly scatter tương tác và bổ sung Plotly treemap khu vực - loại hình - phân khúc giá.
 - Bộ biểu đồ đi từ phân bố, chất lượng dữ liệu, quan hệ giá/diện tích đến cơ cấu nguồn cung và phân khúc, tạo mạch storytelling.
 
