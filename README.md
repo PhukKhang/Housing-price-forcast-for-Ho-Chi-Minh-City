@@ -45,9 +45,9 @@ Final_project/
 │   ├── BangNhiemVu.docx                     # Bảng phân công chi tiết theo nhiệm vụ
 │   └── cafeland-eda.txt                     # Cấu trúc ghi chú quy trình phân tích
 ├── notebooks/
-│   ├── standardized.ipynb                   # Bài tập 2: Chuẩn hóa dữ liệu & Benchmark I/O
-│   ├── Cleaning_CafeLand.ipynb              # Bài tập 3: Làm sạch dữ liệu & Kiểm định chất lượng
-│   └── EDA_CafeLand.ipynb                   # Bài tập 3: Phân tích khám phá EDA & 11 Insights
+│   ├── step02_Standardized.ipynb                   # Bài tập 2: Chuẩn hóa dữ liệu & Benchmark I/O
+│   ├── step03_Cleaning_CafeLand.ipynb              # Bài tập 3: Làm sạch dữ liệu & Kiểm định chất lượng
+│   └── step04_EDA_CafeLand.ipynb                   # Bài tập 3: Phân tích khám phá EDA & 11 Insights
 ├── reports/
 │   ├── EDA_report.pdf                       # Báo cáo tổng quan EDA xuất bản
 │   ├── cleaning_notes.md                    # Tài liệu giải thích quyết định làm sạch theo từng biến
