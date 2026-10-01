@@ -100,7 +100,7 @@ playwright install chromium
    ```
 
 2. **Chuẩn hóa & Benchmark lưu trữ (Bài tập 2 - LO2, LO3):**
-   * Mở và thực thi [**`notebooks/standardized.ipynb`**](notebooks/standardized.ipynb).
+   * Mở và thực thi [**`notebooks/step02_Standardized.ipynb`**](notebooks/standardized.ipynb).
    * Đầu ra: Lưu [**`data/processed/cafeland_standardized.csv`**](data/processed/cafeland_standardized.csv) và [**`data/processed/cafeland_standardized.parquet`**](data/processed/cafeland_standardized.parquet).
 
 3. **Làm sạch & Kiểm định giả định (Bài tập 3 - LO4):**
