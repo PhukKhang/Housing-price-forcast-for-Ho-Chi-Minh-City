@@ -36,7 +36,7 @@ DEBUG_HTML = str(INTERIM_DIR / "debug_page.html")
 SEEDS_FILE = str(INTERIM_DIR / "seeds.txt")
 ROBOTS_SNAPSHOT = str(INTERIM_DIR / "robots_snapshot.txt")
 RAW_CSV = str(RAW_DIR / "cafeland_raw.csv")
-CLEAN_CSV = str(PROCESSED_DIR / "cafeland_clean.csv")
+CLEAN_CSV = str(PROCESSED_DIR / "cafeland_cleaned.csv")
 
 USER_AGENT = (
     "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "

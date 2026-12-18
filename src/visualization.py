@@ -1,4 +1,6 @@
 import matplotlib.pyplot as plt
+import pandas as pd
+import plotly.express as px
 import seaborn as sns
 
 from .config import COLOR_PALETTE, FIGURE_SIZE, FONT_FAMILY
@@ -51,3 +53,48 @@ def monthly_line(data):
     ax.set(title="Số tin đăng theo thời gian", xlabel="Tháng đăng", ylabel="Số tin đăng")
     ax.tick_params(axis="x", rotation=35)
     return fig, ax
+
+
+def interactive_scatter_price_area(data, sample_size=2500, random_state=42):
+    """Build an interactive Plotly scatter plot of area vs. price."""
+    plot_data = data.sample(min(sample_size, len(data)), random_state=random_state)
+    fig = px.scatter(
+        plot_data,
+        x="area_m2",
+        y="price_billion",
+        color="property_type",
+        hover_data=["location", "price_text"],
+        title="Tương tác: diện tích và giá",
+    )
+    fig.update_xaxes(title="Diện tích (m2)")
+    fig.update_yaxes(title="Giá (tỷ đồng)")
+    return fig
+
+
+def interactive_supply_treemap(data, top_n_locations=20):
+    """Build an interactive Plotly treemap by location, property_type, and price_segment."""
+    treemap_data = data.copy()
+    treemap_data["price_segment"] = pd.qcut(
+        treemap_data["price_billion"],
+        q=3,
+        labels=["Thấp", "Trung bình", "Cao"],
+        duplicates="drop",
+    ).astype(str)
+    treemap_data["location_group"] = treemap_data["location"].str.replace(
+        ", TP. Hồ Chí Minh", "", regex=False
+    )
+    top_locations = treemap_data["location_group"].value_counts().head(top_n_locations).index
+    treemap_data = treemap_data[treemap_data["location_group"].isin(top_locations)]
+    treemap_data = (
+        treemap_data.groupby(["location_group", "property_type", "price_segment"], observed=False)
+        .size()
+        .reset_index(name="listings")
+    )
+    treemap_data = treemap_data[treemap_data["listings"] > 0]
+    return px.treemap(
+        treemap_data,
+        path=["location_group", "property_type", "price_segment"],
+        values="listings",
+        color="price_segment",
+        title=f"Treemap nguồn cung: {top_n_locations} khu vực chính, loại hình và phân khúc giá",
+    )

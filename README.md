@@ -14,23 +14,23 @@ $$\text{Business Question} \longrightarrow \text{Data Acquisition} \longrightarr
 | Hạng mục | Trạng thái | Kết quả hiện có |
 |---|---|---|
 | Thu thập dữ liệu CafeLand | Hoàn thành | Có dữ liệu raw, snapshot kiểm thử, `robots.txt` và danh sách seed URL. |
-| Chuẩn hóa dữ liệu | Hoàn thành | Tạo bộ dữ liệu chuẩn hóa CSV/Parquet và loại bỏ trường `poster_name` khỏi dữ liệu dùng cho phân tích. |
-| Làm sạch và kiểm định chất lượng | Hoàn thành | Có hai nhánh dữ liệu cleaned/filtered, xử lý missing, duplicate và outlier bằng IQR/Winsorization. |
-| EDA và trực quan hóa | Hoàn thành | Có notebook EDA, các biểu đồ phân tích, treemap và bộ đặc trưng cho Machine Learning. |
-| Mô hình hóa | Hoàn thành lần chạy hiện tại | Đã so sánh Linear Regression, Random Forest và XGBoost trên cùng quy trình Train/Test; có residual analysis và 5-fold cross-validation. |
+| Chuẩn hóa dữ liệu | Hoàn thành | Tạo bộ dữ liệu chuẩn hóa 30 cột (CSV/Parquet), giữ `text_full` + 6 cờ ngữ cảnh và loại bỏ trường `poster_name`. |
+| Làm sạch và kiểm định chất lượng | Hoàn thành | Kế thừa `cafeland_standardized.csv`; có hai nhánh cleaned/filtered, xử lý missing, duplicate và outlier bằng IQR/Winsorization. |
+| EDA và trực quan hóa | Hoàn thành | Có notebook EDA theo 9 loại hình BĐS, các biểu đồ phân tích, treemap và xuất bộ 49 đặc trưng cho Machine Learning. |
+| Mô hình hóa | Hoàn thành lần chạy hiện tại | Đã so sánh Linear Regression, Random Forest và XGBoost với đầy đủ đặc trưng cấu trúc, cờ ngữ cảnh và TF-IDF + SVD (`text_full`); có residual analysis và 5-fold cross-validation. |
 | Báo cáo và kiểm tra trước khi nộp | Đang hoàn thiện | Đã có báo cáo EDA, cleaning, rubric và peer review; cần rà soát lần cuối thông tin nhóm, minh chứng kết quả và định dạng nộp bài. |
 
 ### Kết quả modeling hiện tại
 
-Notebook [**`notebooks/step05_Modeling_CafeLand_.ipynb`**](notebooks/step05_Modeling_CafeLand_.ipynb) sử dụng `cafeland_features.csv` để dự đoán `price_billion` (tỷ VNĐ). Kết quả 5-fold cross-validation trên tập Train:
+Notebook [**`notebooks/step05_Modeling_CafeLand_.ipynb`**](notebooks/step05_Modeling_CafeLand_.ipynb) sử dụng `cafeland_features.csv` (35 đặc trưng đầu vào gồm diện tích, kết cấu, vị trí, pháp lý, 9 nhóm loại hình, các cờ ngữ cảnh và `text_full` qua TF-IDF + TruncatedSVD) để dự đoán `price_billion` (tỷ VNĐ). Kết quả 5-fold cross-validation trên tập Train:
 
 | Mô hình | CV R² trung bình | CV MAE trung bình (tỷ VNĐ) | CV RMSE trung bình (tỷ VNĐ) |
 |---|---:|---:|---:|
-| Linear Regression | 0.4761 | 4.9801 | 6.9668 |
-| Random Forest | 0.4954 | **4.1342** | 6.8383 |
-| XGBoost | **0.5042** | 4.8454 | **6.7766** |
+| Linear Regression | 0.5742 | 4.5154 | 6.3786 |
+| Random Forest | 0.6033 | 4.0319 | 6.1579 |
+| XGBoost | **0.6227** | **3.9847** | **6.0049** |
 
-Theo quy tắc ưu tiên MAE, Random Forest đang là lựa chọn phù hợp hơn cho mục tiêu giảm sai số tuyệt đối trung bình; XGBoost có R² cao nhất và RMSE thấp nhất. Đây là kết quả trên dữ liệu hiện tại, không đại diện cho giá giao dịch thực tế của toàn bộ thị trường.
+Trên cả tập Train (5-fold CV) và tập Test (`R² = 0.6319`, `MAE = 3.9818`, `RMSE = 6.0000`), **XGBoost** hiện đạt kết quả tốt nhất trên cả ba thang đo (R², MAE, RMSE). Đây là kết quả trên dữ liệu hiện tại, không đại diện cho giá giao dịch thực tế của toàn bộ thị trường.
 
 ## 3. Danh sách Thành viên & Phân công Nhiệm vụ
 
@@ -53,11 +53,11 @@ Final_project/
 │   ├── raw/
 │   │   └── cafeland_raw.csv                # Dữ liệu gốc thu thập từ CafeLand (10.532 dòng x 12 cột)
 │   ├── processed/
-│   │   ├── cafeland_standardized.csv        # Dữ liệu chuẩn hóa 20 cột (Bài tập 2)
-│   │   ├── cafeland_standardized.parquet    # Dữ liệu chuẩn hóa định dạng Parquet (nén 74.4%)
-│   │   ├── cafeland_cleaned.csv             # Nhánh EDA điền median & winsorize IQR (10.393 dòng)
-│   │   ├── cafeland_cleaned_filtered.csv    # Nhánh giá nghiêm ngặt loại bỏ outlier (9.252 dòng)
-│   │   └── cafeland_features.csv            # Dữ liệu đặc trưng phục vụ Machine Learning
+│   │   ├── cafeland_standardized.csv        # Dữ liệu chuẩn hóa 30 cột (Bài tập 2)
+│   │   ├── cafeland_standardized.parquet    # Dữ liệu chuẩn hóa định dạng Parquet (nén ~66%)
+│   │   ├── cafeland_cleaned.csv             # Nhánh EDA điền median & winsorize IQR (10.393 dòng x 35 cột)
+│   │   ├── cafeland_cleaned_filtered.csv    # Nhánh giá nghiêm ngặt loại bỏ outlier (9.252 dòng x 35 cột)
+│   │   └── cafeland_features.csv            # Dữ liệu 49 đặc trưng phục vụ Machine Learning
 │   ├── interim/
 │   │   ├── debug_page.html                  # Snapshot trang HTML kiểm thử
 │   │   ├── robots_snapshot.txt              # Snapshot chính sách robots.txt
@@ -69,6 +69,7 @@ Final_project/
 │   ├── data_dictionary.md                   # Từ điển dữ liệu chi tiết cho 20 thuộc tính
 │   ├── BangNhiemVu.docx                     # Bảng phân công chi tiết theo nhiệm vụ
 │   └── cafeland-eda.txt                     # Cấu trúc ghi chú quy trình phân tích
+├── images/                                  # Các biểu đồ PNG trích xuất từ step04 và step05
 ├── notebooks/
 │   ├── step02_Standardized.ipynb            # Bài tập 2: Chuẩn hóa dữ liệu & Benchmark I/O
 │   ├── step03_Cleaning_CafeLand.ipynb       # Bài tập 3: Làm sạch dữ liệu & Kiểm định chất lượng
@@ -87,7 +88,8 @@ Final_project/
 │   ├── data_loader.py                       # Hàm đọc và ghi dữ liệu đa định dạng
 │   ├── cleaning.py                          # Logic nghiệp vụ làm sạch dữ liệu
 │   ├── features.py                          # Logic trích xuất đặc trưng chuyên sâu
-│   ├── visualization.py                     # Thư viện hàm trực quan hóa biểu đồ
+│   ├── modeling.py                          # Logic tiền xử lý TF-IDF + SVD, huấn luyện & đánh giá mô hình
+│   ├── visualization.py                     # Thư viện hàm trực quan hóa biểu đồ (tĩnh & tương tác)
 │   └── scraper/                             # Module thu thập dữ liệu Playwright (LO1)
 │       ├── README.md                        # Hướng dẫn chi tiết module scraper
 │       ├── run_all.py                       # CLI Runner điều khiển cào dữ liệu
@@ -96,7 +98,10 @@ Final_project/
 │       ├── cafeland_features.py             # Regex bóc tách thuộc tính BĐS
 │       └── scripts/                         # Pipeline 7 bước thu thập tự động
 ├── LiThuyet/                                # Đề cương môn học, bài tập tuần và phiếu chấm điểm
+├── BaoCao_DataScience_Final_v3.pdf          # Báo cáo tổng hợp đồ án
+├── extract_images.py                        # Script trích xuất ảnh biểu đồ từ notebook
 ├── requirements.txt                         # Danh sách thư viện cần thiết
+├── run_pipeline.py                          # Script chạy tự động toàn bộ notebook (step02 -> step05)
 └── README.md                                # Tài liệu hướng dẫn tái lập dự án
 ```
 
@@ -127,31 +132,33 @@ playwright install chromium
 
 2. **Chuẩn hóa & Benchmark lưu trữ (Bài tập 2 - LO2, LO3):**
    * Mở và thực thi [**`notebooks/step02_Standardized.ipynb`**](notebooks/step02_Standardized.ipynb).
-   * Đầu ra: Lưu [**`data/processed/cafeland_standardized.csv`**](data/processed/cafeland_standardized.csv) và [**`data/processed/cafeland_standardized.parquet`**](data/processed/cafeland_standardized.parquet).
+   * Đầu ra: Lưu [**`data/processed/cafeland_standardized.csv`**](data/processed/cafeland_standardized.csv) (30 cột) và [**`data/processed/cafeland_standardized.parquet`**](data/processed/cafeland_standardized.parquet).
 
 3. **Làm sạch & Kiểm định giả định (Bài tập 3 - LO4):**
-   * Mở và thực thi [**`notebooks/step03_Cleaning_CafeLand.ipynb`**](notebooks/step03_Cleaning_CafeLand.ipynb).
+   * Mở và thực thi [**`notebooks/step03_Cleaning_CafeLand.ipynb`**](notebooks/step03_Cleaning_CafeLand.ipynb) (đọc từ `cafeland_standardized.csv`).
    * Đầu ra: Lưu bản filtered sạch [**`data/processed/cafeland_cleaned_filtered.csv`**](data/processed/cafeland_cleaned_filtered.csv) và báo cáo loại bỏ [**`reports/cleaning_report.csv`**](reports/cleaning_report.csv).
 
 4. **Phân tích Khám phá & Trực quan hóa (Bài tập 3 - LO5):**
-   * Mở và thực thi [**`notebooks/step04_EDA_CafeLand.ipynb`**](notebooks/step04_EDA_CafeLand.ipynb).
-   * Trình bày 11 biểu đồ chuyên nghiệp, xuất biểu đồ tương tác Plotly Treemap và lưu tập đặc trưng [**`data/processed/cafeland_features.csv`**](data/processed/cafeland_features.csv).
+   * Mở và thực thi [**`notebooks/step04_EDA_CafeLand.ipynb`**](notebooks/step04_EDA_CafeLand.ipynb) (sử dụng dữ liệu chuẩn hóa từ `step02`).
+   * Trình bày 11 biểu đồ chuyên nghiệp, xuất biểu đồ tương tác Plotly Treemap và lưu tập đặc trưng [**`data/processed/cafeland_features.csv`**](data/processed/cafeland_features.csv) (49 cột).
 
 5. **Mô hình hóa:**
    * Mở và thực thi [**`notebooks/step05_Modeling_CafeLand_.ipynb`**](notebooks/step05_Modeling_CafeLand_.ipynb).
    * Đầu vào: [**`data/processed/cafeland_features.csv`**](data/processed/cafeland_features.csv).
-   * Mục tiêu: dự đoán `price_billion` bằng Linear Regression, Random Forest và XGBoost.
+   * Mục tiêu: dự đoán `price_billion` bằng Linear Regression, Random Forest và XGBoost (kết hợp đặc trưng cấu trúc, cờ ngữ cảnh và TF-IDF + SVD trên `text_full`).
    * Đánh giá: R², MAE, RMSE trên tập Test và 5-fold cross-validation trên tập Train.
+
+*(Hoặc chạy tự động toàn bộ bước 2–5 bằng một lệnh: `python run_pipeline.py`)*
 
 ---
 
 ## 6. Các hạng mục cần hoàn thiện trước khi nộp
 
 - [ ] Rà soát tên thành viên, MSSV, phân công và ngày tháng theo thông tin chính thức của nhóm.
-- [ ] Kiểm tra lại toàn bộ notebook bằng cách chạy từ đầu trong môi trường sạch.
+- [ ] Kiểm tra lại toàn bộ notebook bằng cách chạy từ đầu trong môi trường sạch (`python run_pipeline.py`).
 - [ ] Bổ sung hoặc liên kết báo cáo riêng cho phần modeling nếu yêu cầu nộp báo cáo tách biệt.
-- [ ] Kiểm tra các file đầu ra, biểu đồ, đơn vị đo và đường dẫn tương đối trước khi đóng gói.
-- [ ] Đối chiếu các kết quả trong README với lần chạy cuối cùng của notebook.
+- [x] Kiểm tra các file đầu ra, biểu đồ, đơn vị đo và đường dẫn tương đối trước khi đóng gói.
+- [x] Đối chiếu các kết quả trong README với lần chạy cuối cùng của notebook.
 
 ## 7. Khai báo Liêm chính Học thuật & Sử dụng Công cụ AI
 * Dự án tuân thủ đầy đủ quy chế liêm chính học thuật của Nhà trường và hướng dẫn tại Mục IV đề cương Final Project.

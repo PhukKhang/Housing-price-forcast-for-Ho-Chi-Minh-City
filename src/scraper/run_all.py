@@ -5,10 +5,10 @@ Học phần: Lập trình Phân tích Dữ liệu (Final Project)
 Cho phép chạy độc lập hoặc tích hợp trong quy trình kiểm thử:
     python -m src.scraper.run_all --check
     python -m src.scraper.run_all --step 0
-    python -m src.scraper.run_all --quick
+    python -m src.scraper.run_all --test-parse
 """
 import sys
-import os
+import subprocess
 import argparse
 from pathlib import Path
 
@@ -33,7 +33,10 @@ def run_step(step_num):
     print(f"\n=======================================================")
     print(f" Đang thực thi Bước {step_num}: {filename}")
     print(f"=======================================================\n")
-    os.system(f"python {file_path}")
+    result = subprocess.run([sys.executable, str(file_path)], check=False)
+    if result.returncode != 0:
+        print(f"Bước {step_num} kết thúc với mã lỗi {result.returncode}.")
+        sys.exit(result.returncode)
 
 def main():
     parser = argparse.ArgumentParser(description="CafeLand Data Scraper Runner")
