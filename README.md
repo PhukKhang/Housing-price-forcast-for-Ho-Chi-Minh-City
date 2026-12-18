@@ -1,5 +1,5 @@
-# Đồ án Final Project: Lập trình Phân tích Dữ liệu (420301410501)
-## Dự đoán giá nhà ở tại TP.HCM từ dữ liệu CafeLand
+# ĐỒ ÁN FINAL PROJECT: LẬP TRÌNH PHÂN TÍCH DỮ LIỆU (420301410501)
+## DỰ ĐOÁN GIÁ NHÀ Ở TẠI TP.HCM TỪ DỮ LIỆU CAFELAND.VN
 
 Đồ án thực hiện quy trình phân tích dữ liệu bất động sản từ thu thập, chuẩn hóa, làm sạch, EDA đến xây dựng mô hình hồi quy dự đoán giá rao bán.
 
@@ -42,14 +42,14 @@ Pipeline mô hình dùng các đặc trưng số, phân loại và văn bản; v
 
 ## Nhóm thực hiện
 
-| MSSV | Họ và tên | Vai trò | Phần việc chính |
-|---|---|---|---|
-| 23660931 | Nguyễn Trần Phúc Khang | Data Engineer Lead | Chuẩn hóa dữ liệu và quản lý cấu trúc lưu trữ. |
-| 24675011 | Trần Thị Yến Nhi | Data Engineer | Khảo sát robots.txt và xây dựng scraper Playwright. |
-| 23001095 | Lê Quang Huy | Data Analyst | Làm sạch dữ liệu và xử lý missing/outlier. |
-| 24712541 | Trương Đình Thuyết | Data Analyst | Trích xuất đặc trưng và thực hiện EDA. |
-| 24740531 | Nguyễn Thị Phương Nhung | ML Engineer | Huấn luyện và đánh giá các mô hình. |
-| 24630171 | Dương Xuân Tiến | Business Analyst / PM | Theo dõi tiến độ, tổng hợp báo cáo và chuẩn bị thuyết trình. |
+| STT | MSSV | Họ và tên | Vai trò | Nhiệm vụ chính trong dự án |
+|:---:|:---:|:---|:---:|:---|
+| 1 | **23660931** | **Nguyễn Trần Phúc Khang** | **Data Engineer (Lead)** | Chuẩn hóa định dạng dữ liệu thô, quản lý cấu trúc lưu trữ đa định dạng (CSV, Parquet) và từ điển dữ liệu. |
+| 2 | 24675011 | Trần Thị Yến Nhi | Data Engineer | Khảo sát `robots.txt`, xây dựng pipeline cào dữ liệu Playwright từ `nhadat.cafeland.vn`. |
+| 3 | 23001095 | Lê Quang Huy | Data Analyst | Làm sạch dữ liệu, phân tích cơ chế khuyết thiếu (MCAR/MAR/MNAR), xử lý outlier bằng IQR/Winsorization. |
+| 4 | 24712541 | Trương Đình Thuyết | Data Analyst | Bóc tách đặc trưng (loại hình, phân khúc), xây dựng bộ biểu đồ phân tích EDA tĩnh và tương tác. |
+| 5 | 24740531 | Nguyễn Thị Phương Nhung | ML Engineer | Chuẩn bị dữ liệu mô hình hóa, huấn luyện và đánh giá Linear Regression, Random Forest và XGBoost. |
+| 6 | 24630171 | Dương Xuân Tiến | Business Analyst / PM | Quản lý tiến độ, trích xuất insight kinh doanh, xây dựng Dashboard và tổng hợp báo cáo. |
 
 ## Cấu trúc dự án
 
