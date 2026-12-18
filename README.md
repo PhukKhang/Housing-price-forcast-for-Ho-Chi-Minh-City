@@ -38,7 +38,7 @@ Trên cả tập Train (5-fold CV) và tập Test (`R² = 0.6319`, `MAE = 3.9818
 |:---:|:---:|:---|:---:|:---|
 | 1 | **23660931** | **Nguyễn Trần Phúc Khang** | **Data Engineer (Lead)** | Chuẩn hóa định dạng dữ liệu thô, quản lý cấu trúc lưu trữ đa định dạng (CSV, Parquet) và từ điển dữ liệu. |
 | 2 | 24675011 | Trần Thị Yến Nhi | Data Engineer | Khảo sát `robots.txt`, xây dựng pipeline cào dữ liệu Playwright từ `nhadat.cafeland.vn`. |
-| 3 | 2301095 | Lê Quang Huy | Data Analyst | Làm sạch dữ liệu, phân tích cơ chế khuyết thiếu (MCAR/MAR/MNAR), xử lý outlier bằng IQR/Winsorization. |
+| 3 | 23001095 | Lê Quang Huy | Data Analyst | Làm sạch dữ liệu, phân tích cơ chế khuyết thiếu (MCAR/MAR/MNAR), xử lý outlier bằng IQR/Winsorization. |
 | 4 | 24712541 | Trương Đình Thuyết | Data Analyst | Bóc tách đặc trưng (loại hình, phân khúc), xây dựng bộ biểu đồ phân tích EDA tĩnh và tương tác. |
 | 5 | 24740531 | Nguyễn Thị Phương Nhung | ML Engineer | Chuẩn bị dữ liệu mô hình hóa, huấn luyện và đánh giá Linear Regression, Random Forest và XGBoost. |
 | 6 | 24630171 | Dương Xuân Tiến | Business Analyst / PM | Quản lý tiến độ, trích xuất insight kinh doanh, xây dựng Dashboard và tổng hợp báo cáo. |
