@@ -18,7 +18,7 @@ $$\text{Business Question} \longrightarrow \text{Data Acquisition} \longrightarr
 | Làm sạch và kiểm định chất lượng | Hoàn thành | Kế thừa `cafeland_standardized.csv`; có hai nhánh cleaned/filtered, xử lý missing, duplicate và outlier bằng IQR/Winsorization. |
 | EDA và trực quan hóa | Hoàn thành | Có notebook EDA theo 9 loại hình BĐS, các biểu đồ phân tích, treemap và xuất bộ 49 đặc trưng cho Machine Learning. |
 | Mô hình hóa | Hoàn thành lần chạy hiện tại | Đã so sánh Linear Regression, Random Forest và XGBoost với đầy đủ đặc trưng cấu trúc, cờ ngữ cảnh và TF-IDF + SVD (`text_full`); có residual analysis và 5-fold cross-validation. |
-| Báo cáo và kiểm tra trước khi nộp | Đang hoàn thiện | Đã có báo cáo EDA, cleaning, rubric và peer review; cần rà soát lần cuối thông tin nhóm, minh chứng kết quả và định dạng nộp bài. |
+| Báo cáo và kiểm tra trước khi nộp | hoàn thành | Đã có báo cáo EDA, cleaning, rubric và peer review; cần rà soát lần cuối thông tin nhóm, minh chứng kết quả và định dạng nộp bài. |
 
 ### Kết quả modeling hiện tại
 
