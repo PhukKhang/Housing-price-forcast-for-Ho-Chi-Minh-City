@@ -1,6 +1,7 @@
-# Dự đoán giá nhà ở tại TP.HCM từ dữ liệu CafeLand
+# Đồ án Final Project: Lập trình Phân tích Dữ liệu (420301410501)
+## Dự đoán giá nhà ở tại TP.HCM từ dữ liệu CafeLand
 
-Đồ án môn **Lập trình Phân tích Dữ liệu (2101681)** thực hiện quy trình phân tích dữ liệu bất động sản từ thu thập, chuẩn hóa, làm sạch, EDA đến xây dựng mô hình hồi quy dự đoán giá rao bán.
+Đồ án thực hiện quy trình phân tích dữ liệu bất động sản từ thu thập, chuẩn hóa, làm sạch, EDA đến xây dựng mô hình hồi quy dự đoán giá rao bán.
 
 > **Phạm vi:** Dữ liệu là giá rao bán trên CafeLand, không phải giá giao dịch đã xác nhận. Kết quả mô hình chỉ phản ánh tập dữ liệu hiện có, không đại diện cho toàn bộ thị trường TP.HCM.
 
@@ -13,7 +14,7 @@
 | Làm sạch | Hoàn thành | Nhánh EDA có 10.393 dòng, 35 cột; nhánh lọc nghiêm ngặt có 9.252 dòng, 35 cột. Chi tiết lý do lọc trong `reports/cleaning_report.csv`. |
 | EDA và feature engineering | Hoàn thành | Notebook EDA, báo cáo, treemap và các biểu đồ đã được lưu. `cafeland_features.csv` có 10.393 dòng, 49 cột. |
 | Mô hình hóa | Hoàn thành lần chạy hiện tại | Đã so sánh Linear Regression, Random Forest và XGBoost; chia Train/Test 80/20, đánh giá thêm bằng 5-fold cross-validation trên Train. |
-| Báo cáo và thuyết trình | Đã có bản hiện tại | Có báo cáo tại `bao_cao/BaocaoDAP.pdf` và slide tại `bao_cao/slide_DAP.pptx`. Cần nhóm rà soát thông tin và minh chứng trước khi nộp. |
+| Báo cáo và thuyết trình | Hoàn thành | Đã có báo cáo tại `bao_cao/BaocaoDAP.pdf`, slide tại `bao_cao/slide_DAP.pptx`, cùng tài liệu EDA, cleaning, rubric và peer review. |
 
 ### Kết quả mô hình
 
@@ -38,6 +39,17 @@ Theo quy tắc ưu tiên MAE → RMSE → R² trong notebook, **Random Forest đ
 | XGBoost | **0.6227** | **3.9847** | **6.0049** |
 
 Pipeline mô hình dùng các đặc trưng số, phân loại và văn bản; văn bản được xử lý bằng TF-IDF và TruncatedSVD. Các bước tiền xử lý được đặt trong pipeline để học trên tập Train, tránh rò rỉ thông tin sang Test.
+
+## Nhóm thực hiện
+
+| MSSV | Họ và tên | Vai trò | Phần việc chính |
+|---|---|---|---|
+| 23660931 | Nguyễn Trần Phúc Khang | Data Engineer Lead | Chuẩn hóa dữ liệu và quản lý cấu trúc lưu trữ. |
+| 24675011 | Trần Thị Yến Nhi | Data Engineer | Khảo sát robots.txt và xây dựng scraper Playwright. |
+| 23001095 | Lê Quang Huy | Data Analyst | Làm sạch dữ liệu và xử lý missing/outlier. |
+| 24712541 | Trương Đình Thuyết | Data Analyst | Trích xuất đặc trưng và thực hiện EDA. |
+| 24740531 | Nguyễn Thị Phương Nhung | ML Engineer | Huấn luyện và đánh giá các mô hình. |
+| 24630171 | Dương Xuân Tiến | Business Analyst / PM | Theo dõi tiến độ, tổng hợp báo cáo và chuẩn bị thuyết trình. |
 
 ## Cấu trúc dự án
 
@@ -116,11 +128,10 @@ python src/scraper/run_all.py --test-parse
 
 Xem [hướng dẫn scraper](src/scraper/README.md) để biết các bước thu thập. Khi chạy thu thập trực tiếp, cần tuân thủ chính sách truy cập của website và cấu hình giới hạn tốc độ trong scraper.
 
-## Việc cần rà soát trước khi nộp
+## Kiểm tra trước khi phát hành
 
-- Xác nhận tên, MSSV, phân công và nội dung báo cáo với thông tin chính thức của nhóm.
-- Đối chiếu ngày/người review và nội dung peer review với bằng chứng làm việc thực tế; đây là mục còn mở trong [rubric assessment](reports/rubric_assessment.md).
-- Nếu cần xác nhận khả năng tái lập, chạy lại notebook trong môi trường sạch sau khi cung cấp dữ liệu raw và kiểm tra đầu ra.
+- Đối chiếu thông tin thành viên, ngày và minh chứng peer review với hồ sơ chính thức của nhóm.
+- Nếu cần tái lập kết quả, chạy lại notebook trong môi trường sạch sau khi cung cấp dữ liệu raw như hướng dẫn ở trên.
 
 ## Liêm chính học thuật
 
